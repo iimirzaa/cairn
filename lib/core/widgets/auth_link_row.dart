@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_colors.dart';
 
@@ -18,7 +19,7 @@ class AuthLinkRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const style = TextStyle(
-      fontSize: 12,
+     
       fontWeight: FontWeight.w700,
       color: AppColors.primary,
     );
@@ -30,7 +31,7 @@ class AuthLinkRow extends StatelessWidget {
           onTap: onTap,
           child: Text(
             linkText,
-            style: style.copyWith(decoration: TextDecoration.underline),
+            style: style.copyWith(decoration: TextDecoration.underline, fontSize: 14.sp,),
           ),
         ),
       ],

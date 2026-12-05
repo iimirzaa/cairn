@@ -1,5 +1,5 @@
 import 'package:cairn/driver/driver_app.dart';
-import 'package:cairn/injection/injection.dart';
+import 'package:cairn/core/di/injection.dart';
 import 'package:cairn/owner/owner_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';

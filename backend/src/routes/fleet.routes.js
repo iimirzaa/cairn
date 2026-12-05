@@ -1,0 +1,16 @@
+const { Router } = require('express');
+const authenticate = require('../middleware/authenticate.middleware');
+const validate = require('../middleware/validate.middleware');
+const schemas = require('../validators/fleet.validator');
+const controller = require('../controllers/fleet.controller');
+const router = Router();
+router.use(authenticate);
+router.get('/drivers', controller.listDrivers);
+router.get('/drivers/:id', controller.getDriver);
+router.post('/drivers', validate(schemas.driverCreateSchema), controller.createDriver);
+router.patch('/drivers/:id/status', validate(schemas.driverStatusSchema), controller.updateDriverStatus);
+router.get('/vehicles', controller.listVehicles);
+router.get('/vehicles/:id', controller.getVehicle);
+router.post('/vehicles', validate(schemas.vehicleCreateSchema), controller.createVehicle);
+router.patch('/vehicles/:id/status', validate(schemas.vehicleStatusSchema), controller.updateVehicleStatus);
+module.exports = router;

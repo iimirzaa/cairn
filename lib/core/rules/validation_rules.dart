@@ -2,6 +2,9 @@
 class ValidationRules {
   static const int maxNameLength = 30;
 
+  /// Length of the one-time codes the backend sends. Change it here only.
+  static const int otpLength = 6;
+
   static String? required(String? v, String label) =>
       (v == null || v.trim().isEmpty) ? '$label is required' : null;
 
@@ -47,11 +50,24 @@ class ValidationRules {
 
   static String? password(String? v) {
     if (v == null || v.isEmpty) return 'Password is required';
-    if (v.length < 8) return 'Use at least 8 characters';
+    if (v.length < 12) return 'Use at least 12 characters';
     if (!RegExp(r'\d').hasMatch(v)) return 'Include at least one number';
     if (!RegExp(r'[^A-Za-z0-9]').hasMatch(v)) {
       return 'Include at least one symbol';
     }
     return null;
+  }
+
+  /// One-time verification code: digits only, exactly [otpLength] long.
+  static String? otp(String? v) {
+    final value = v?.trim() ?? '';
+    if (value.isEmpty) return 'Enter the verification code';
+    final ok = RegExp('^\\d{$otpLength}\$').hasMatch(value);
+    return ok ? null : 'Enter the $otpLength-digit code';
+  }
+
+  static String? confirmPassword(String? v, String original) {
+    if (v == null || v.isEmpty) return 'Confirm your new password';
+    return v == original ? null : 'Passwords do not match';
   }
 }

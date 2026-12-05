@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_colors.dart';
 
@@ -12,10 +13,10 @@ class InfoBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding:  EdgeInsets.all(14.r),
       decoration: BoxDecoration(
         color: AppColors.bannerBg,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(color: AppColors.bannerBorder),
       ),
       child: Column(
@@ -23,17 +24,17 @@ class InfoBanner extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 12,
+            style:  TextStyle(
+              fontSize: 14.sp,
               fontWeight: FontWeight.w700,
               color: AppColors.primary,
             ),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: 4.h),
           Text(
             message,
-            style: const TextStyle(
-              fontSize: 12,
+            style:  TextStyle(
+              fontSize: 12.sp,
               height: 1.4,
               color: AppColors.primary,
             ),
