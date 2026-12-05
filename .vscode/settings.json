@@ -1,3 +1,7 @@
 {
+<<<<<<< HEAD
     "cmake.sourceDirectory": "D:/Cairn/cairn/windows"
+=======
+    "cmake.sourceDirectory": "C:/cairn/windows"
+>>>>>>> ffe0562f68c2a3d38087ff8c10011c3cc345c87a
 }
